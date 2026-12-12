@@ -366,6 +366,7 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
     "operatingSystem": "All",
     "browserRequirements": "Requires HTML5, WebAssembly",
     "description": toolDescriptions[tool.slug] || `${tool.name} utility.`,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   };
 
   const breadcrumbSchema = {
@@ -393,48 +394,7 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
     ]
   };
 
-  const softwareAppSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": `${tool.name} — WeLovePDF`,
-    "operatingSystem": "Web Browser (Chrome, Safari, Firefox, Edge, Android, iOS)",
-    "applicationCategory": "UtilitiesApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  };
 
-  const toolSteps = manifest?.howToSteps && manifest.howToSteps.length > 0 ? manifest.howToSteps : [];
-  const howToSchema = {
-    "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": `How to use ${tool.name}`,
-    "step": toolSteps.length > 0
-      ? toolSteps.map((s) => ({
-          "@type": "HowToStep",
-          "name": s.name,
-          "text": s.text,
-        }))
-      : [
-          {
-            "@type": "HowToStep",
-            "name": "Upload Document",
-            "text": "Select files from your local storage or drag them directly into the browser sandbox container."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Configure settings",
-            "text": "Adjust processing mode levels, file parameters, passwords, or margins in the settings panel."
-          },
-          {
-            "@type": "HowToStep",
-            "name": "Run and Download",
-            "text": "Click the run action button and download your compiled output document instantly."
-          }
-        ]
-  };
 
   const faqs = toolFaqs[tool.slug] || [
     {
@@ -495,15 +455,7 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">

@@ -74,7 +74,7 @@ export async function fetchBloggerPosts(): Promise<UnifiedArticle[]> {
           "/blog-images/$1"
         )
         .replace(
-          /src=["'](?:.*?\/)?([^\/\s"'<>]+\.(?:jpg|jpeg|png|webp))["']/gi,
+          /src=["'](?!https?:\/\/|\/)(?:.*?\/)?([^\/\s"'<>]+\.(?:jpg|jpeg|png|webp))["']/gi,
           'src="/blog-images/$1"'
         );
 
@@ -90,8 +90,15 @@ export async function fetchBloggerPosts(): Promise<UnifiedArticle[]> {
         }
       }
 
-      // If thumbnail is a filename or GitHub raw link, normalize to local /blog-images/
-      if (thumbnail) {
+      // Only localize GitHub-raw or relative thumbnails. Remote (Blogger CDN)
+      // thumbnails must stay remote: rewriting them to /blog-images/<file>
+      // produced 404s because those files do not exist locally.
+      if (thumbnail && !/^https?:\/\//i.test(thumbnail)) {
+        const fnMatch = thumbnail.match(/([^\/\?#]+\.(?:jpg|jpeg|png|webp))/i);
+        if (fnMatch && fnMatch[1]) {
+          thumbnail = `/blog-images/${fnMatch[1]}`;
+        }
+      } else if (thumbnail && /raw\.githubusercontent\.com/i.test(thumbnail)) {
         const fnMatch = thumbnail.match(/([^\/\?#]+\.(?:jpg|jpeg|png|webp))/i);
         if (fnMatch && fnMatch[1]) {
           thumbnail = `/blog-images/${fnMatch[1]}`;
