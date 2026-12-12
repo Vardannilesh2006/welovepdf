@@ -172,6 +172,9 @@ function getHighCtrDescription(slug: string, name: string, defaultDesc?: string)
 }
 
 // Generate parameters for static site generation (SSG) for all 62 tools
+// Unknown slugs return a real 404 instead of a soft-404 200 page.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return tools.map((t) => ({
     tool: t.slug,
@@ -198,7 +201,7 @@ export async function generateMetadata({ params }: { params: { tool: string } })
     "watermark-pdf"
   ];
   const isTop10 = top10.includes(params.tool);
-  const ogImage = isTop10 ? `/images/og/${params.tool}.png` : "/og-image.png";
+  const ogImage = "/og-image.png"; // per-tool /images/og/*.png files do not exist (404)
 
   return {
     title,

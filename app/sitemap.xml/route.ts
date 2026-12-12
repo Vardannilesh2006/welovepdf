@@ -5,7 +5,7 @@ import { blogArticles, blogArticlesHindi, blogGuidesHindi } from "../data/blog-p
 const BASE = "https://www.welovepdf.best";
 
 export async function GET() {
-  const lastmod = new Date().toISOString().split("T")[0];
+  // No uniform auto-stamped lastmod: omit it rather than claim every URL changed today.
 
   // Static pages (English only, no Hindi duplicates)
   const staticEnglishPages = [
@@ -66,7 +66,6 @@ export async function GET() {
     return `
   <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${priority}</priority>${hasHindiVersion ? `
     <xhtml:link rel="alternate" hreflang="en" href="${loc}"/>
@@ -84,7 +83,6 @@ export async function GET() {
     return `
   <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${priority}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>
@@ -100,7 +98,6 @@ export async function GET() {
     return `
   <url>
     <loc>${enLoc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>
@@ -109,7 +106,6 @@ export async function GET() {
   </url>
   <url>
     <loc>${hiLoc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>
@@ -124,7 +120,6 @@ export async function GET() {
     return `
   <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${loc}"/>
@@ -138,7 +133,6 @@ export async function GET() {
     return `
   <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="hi" href="${loc}"/>
@@ -152,7 +146,6 @@ export async function GET() {
     return `
   <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>`;

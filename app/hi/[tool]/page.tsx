@@ -5,6 +5,7 @@ import { ToolPageContent } from "../../../components/ToolPageContent";
 import { tools, toolDescriptions } from "../../data/tools-config";
 
 export { generateStaticParams };
+export const dynamicParams = false;
 
 // Hindi title action verbs for better search targeting
 const hindiActionVerbs: Record<string, string> = {
@@ -151,6 +152,13 @@ export async function generateMetadata({ params }: { params: { tool: string } })
       url: canonicalUrl,
       locale: "hi_IN",
       type: "website",
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${tool.name} — WeLovePDF` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: hindiDesc.slice(0, 160),
+      images: ["/og-image.png"],
     },
   };
 }
