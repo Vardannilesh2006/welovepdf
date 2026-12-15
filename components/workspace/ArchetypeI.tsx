@@ -34,9 +34,9 @@ export default function ArchetypeI({
   onReset,
 }: ArchetypeIProps) {
   // Form States
-  const [fullName, setFullName] = useState("Nilesh Verma");
-  const [email, setEmail] = useState("nilesh@welovepdf.best");
-  const [title, setTitle] = useState("Full Stack & Security Engineer");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [title, setTitle] = useState("");
   const [qrUrl, setQrUrl] = useState("https://www.welovepdf.best");
 
   // SUCCESS / DOWNLOAD SCREEN

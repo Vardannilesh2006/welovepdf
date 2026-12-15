@@ -168,6 +168,8 @@ export default async function BlogDetail({
           <img
             src={thumbnail}
             alt={article.title}
+            width={1200}
+            height={630}
             className="w-full h-full object-cover"
           />
         </div>

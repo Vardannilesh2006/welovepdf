@@ -128,7 +128,8 @@ export async function generateMetadata({ params }: { params: { tool: string } })
   const canonicalUrl = `https://www.welovepdf.best/hi/${params.tool}`;
   const enUrl = `https://www.welovepdf.best/${params.tool}`;
 
-  const title = getHighCtrHindiTitle(params.tool, tool.name, hindiAction);
+  const rawTitle = getHighCtrHindiTitle(params.tool, tool.name, hindiAction);
+  const title = rawTitle.length <= 62 ? rawTitle : rawTitle.replace(/\s*\([^)]*\)/, "");
   const hindiDesc = getHighCtrHindiDescription(params.tool, tool.name, hindiAction);
 
   return {

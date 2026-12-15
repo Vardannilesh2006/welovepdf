@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   description: "An honest comparison between WeLovePDF and iLovePDF. Discover why browser-first local sandbox processing is safer and faster than server uploads.",
   alternates: {
     canonical: "https://www.welovepdf.best/vs/ilovepdf",
+    languages: {
+      en: "https://www.welovepdf.best/vs/ilovepdf",
+      "x-default": "https://www.welovepdf.best/vs/ilovepdf",
+    },
   },
   openGraph: {
     title: "WeLovePDF vs iLovePDF — The Best Free Alternative | WeLovePDF",

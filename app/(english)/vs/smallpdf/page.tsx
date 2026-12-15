@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   description: "Compare WeLovePDF and Smallpdf. Discover how you can bypass Smallpdf's daily caps, page restrictions, and paywalls with our free local tools.",
   alternates: {
     canonical: "https://www.welovepdf.best/vs/smallpdf",
+    languages: {
+      en: "https://www.welovepdf.best/vs/smallpdf",
+      "x-default": "https://www.welovepdf.best/vs/smallpdf",
+    },
   },
   openGraph: {
     title: "WeLovePDF vs Smallpdf — The Best Free Alternative | WeLovePDF",

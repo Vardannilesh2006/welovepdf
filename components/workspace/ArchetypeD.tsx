@@ -29,6 +29,7 @@ interface ArchetypeDProps {
   onProcess: (options: any) => void;
   isProcessing: boolean;
   resultUrl: string | null;
+  resultName?: string | null;
   onReset: () => void;
 }
 
@@ -42,6 +43,7 @@ export default function ArchetypeD({
   onProcess,
   isProcessing,
   resultUrl,
+  resultName,
   onReset,
 }: ArchetypeDProps) {
   const [imageDpi, setImageDpi] = useState("150");
@@ -111,6 +113,8 @@ export default function ArchetypeD({
         return "converted-page.jpg";
       case "pdf-to-png":
         return "converted-page.png";
+      case "extract-pdf-images":
+        return "extracted-images.zip";
       case "pdf-to-long-image":
         return "combined-pages.png";
       default:
@@ -142,7 +146,7 @@ export default function ArchetypeD({
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={resultUrl}
-            download={getDownloadFilename(toolSlug)}
+            download={resultName || getDownloadFilename(toolSlug)}
             className="px-7 py-3.5 bg-gradient-to-r from-[#E8792A] to-[#D66B1E] hover:from-[#D66B1E] hover:to-[#B85714] text-white text-sm font-semibold rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2"
           >
             <Upload className="w-4 h-4 rotate-180" />
