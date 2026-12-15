@@ -10,7 +10,10 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
-    serverComponentsExternalPackages: ['muhammara'],
+    serverComponentsExternalPackages: ['muhammara', 'sharp'],
+    outputFileTracingIncludes: {
+      '/api/process/[tool]': ['./lib/assets/*.ttf'],
+    },
   },
   webpack: (config) => {
     config.resolve.alias.canvas = false;

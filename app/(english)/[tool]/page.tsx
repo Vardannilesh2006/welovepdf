@@ -185,7 +185,10 @@ export async function generateMetadata({ params }: { params: { tool: string } })
   const tool = tools.find((t) => t.slug === params.tool);
   if (!tool) return {};
 
-  const title = getHighCtrTitle(params.tool, tool.name);
+  // Trim over-long titles: drop the parenthetical qualifier first so the
+  // keyword phrase + brand survive within ~60 chars.
+  const rawTitle = getHighCtrTitle(params.tool, tool.name);
+  const title = rawTitle.length <= 62 ? rawTitle : rawTitle.replace(/\s*\([^)]*\)/, "");
   const desc = getHighCtrDescription(params.tool, tool.name, toolDescriptions[params.tool]);
 
   const top10 = [

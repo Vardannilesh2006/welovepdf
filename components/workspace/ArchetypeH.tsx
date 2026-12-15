@@ -26,6 +26,8 @@ interface ArchetypeHProps {
   onProcess: (promptOrText: string) => void;
   isProcessing: boolean;
   aiOutput: string | null;
+  resultUrl?: string | null;
+  resultName?: string | null;
   onReset: () => void;
   onAddFile: (files: File[]) => void;
 }
@@ -38,6 +40,8 @@ export default function ArchetypeH({
   onProcess,
   isProcessing,
   aiOutput,
+  resultUrl,
+  resultName,
   onReset,
   onAddFile,
 }: ArchetypeHProps) {
@@ -269,6 +273,11 @@ export default function ArchetypeH({
               <span>AI Intelligence Thread</span>
             </div>
             <span className="text-[11px] text-[#78716C]">Powered by Gemini</span>
+            {resultUrl && (
+              <a href={resultUrl} download={resultName || `${toolSlug}-report.pdf`} className="ml-2 px-3 py-1.5 bg-[#E8792A] text-white rounded-lg font-semibold hover:bg-[#D66B1E]">
+                Download report
+              </a>
+            )}
           </div>
 
           {/* Messages Stream */}

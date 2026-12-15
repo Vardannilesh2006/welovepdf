@@ -23,6 +23,8 @@ interface ArchetypeGProps {
   pageCount: number;
   onProcess: (options: any) => void;
   isProcessing: boolean;
+  resultUrl?: string | null;
+  resultName?: string | null;
   onReset: () => void;
   onAddFile: (files: File[]) => void;
 }
@@ -35,6 +37,8 @@ export default function ArchetypeG({
   pageCount,
   onProcess,
   isProcessing,
+  resultUrl,
+  resultName,
   onReset,
   onAddFile,
 }: ArchetypeGProps) {
@@ -167,6 +171,17 @@ export default function ArchetypeG({
             <span>{isInverted ? "Light Mode" : "Dark Reader"}</span>
           </button>
 
+          {toolSlug === "accessibility-checker" && (
+            resultUrl ? (
+              <a href={resultUrl} download={resultName || "accessibility-report.pdf"} className="px-3 py-1.5 bg-[#E8792A] text-white rounded-lg font-semibold hover:bg-[#D66B1E]">
+                Download audit report
+              </a>
+            ) : (
+              <button onClick={() => onProcess({})} disabled={isProcessing} className="px-3 py-1.5 bg-[#E8792A] text-white rounded-lg font-semibold hover:bg-[#D66B1E] disabled:opacity-50">
+                {isProcessing ? "Checking..." : "Run accessibility check"}
+              </button>
+            )
+          )}
           <button
             onClick={onReset}
             className="text-[#78716C] hover:text-[#262B36] px-2.5 py-1.5 transition-colors font-medium"

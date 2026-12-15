@@ -32,6 +32,7 @@ interface ArchetypeCProps {
   onProcess: (options: any) => void;
   isProcessing: boolean;
   resultUrl: string | null;
+  resultName?: string | null;
   onReset: () => void;
   onAddFile: (files: File[]) => void;
 }
@@ -47,6 +48,7 @@ export default function ArchetypeC({
   onProcess,
   isProcessing,
   resultUrl,
+  resultName,
   onReset,
   onAddFile,
 }: ArchetypeCProps) {
@@ -154,7 +156,7 @@ export default function ArchetypeC({
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={resultUrl}
-            download={`${toolSlug}-output.pdf`}
+            download={resultName || `${toolSlug}-output.pdf`}
             className="px-7 py-3.5 bg-gradient-to-r from-[#E8792A] to-[#D66B1E] hover:from-[#D66B1E] hover:to-[#B85714] text-white text-sm font-semibold rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2"
           >
             <Upload className="w-4 h-4 rotate-180" />
@@ -603,7 +605,7 @@ export default function ArchetypeC({
                 )}
 
                 <div className="p-3 bg-amber-50/70 border border-amber-200/80 rounded-xl text-[11px] text-amber-800 leading-relaxed">
-                  🔒 Encrypted locally using ISO 32000 standard AES-128 bit security. Your password is never sent to any server.
+                  🔒 Encrypted with ISO 32000 standard security. Your file and password are sent to our server over HTTPS for processing and are not stored.
                 </div>
               </div>
             )}
@@ -648,6 +650,7 @@ export default function ArchetypeC({
                   ocrLang,
                   batesPrefix,
                   startNumber,
+                  activePreset,
                 })
               }
               disabled={isProcessing}

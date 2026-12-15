@@ -34,6 +34,7 @@ export default function WorkspaceCard({ toolSlug, toolName, lang }: WorkspaceCar
   const [pages, setPages] = useState<{ id: string; pageNumber: number; rotation: number; selected: boolean; isSplitPoint?: boolean }[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
+  const [resultName, setResultName] = useState<string | null>(null);
   const [aiOutput, setAiOutput] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -181,6 +182,12 @@ export default function WorkspaceCard({ toolSlug, toolName, lang }: WorkspaceCar
       if (options?.pageSize) formData.append("pageSize", options.pageSize);
       if (options?.orientation) formData.append("orientation", options.orientation);
 
+      // Extra options collected by archetypes (previously dropped here)
+      for (const key of ["batesPrefix","startNumber","annotationText","headerText","footerText","metaTitle","metaAuthor","metaSubject","metaKeywords","targetKB","splitSizeKB","amount","gstin","buyerName","itemDescription","position","redactQuery"]) {
+        if (options?.[key] !== undefined && options?.[key] !== null && options?.[key] !== "") formData.append(key, String(options[key]));
+      }
+      if (options?.activePreset) formData.append("targetKB", String(options.activePreset));
+
       // Generator options (Archetype I: Resume / QR / Invoices)
       if (options?.fullName) formData.append("fullName", options.fullName);
       if (options?.email) formData.append("email", options.email);
@@ -203,13 +210,18 @@ export default function WorkspaceCard({ toolSlug, toolName, lang }: WorkspaceCar
       }
 
       const contentType = res.headers.get("content-type") || "";
+      const disposition = res.headers.get("content-disposition") || "";
+      const nameMatch = disposition.match(/filename="?([^";]+)"?/);
+      setResultName(nameMatch ? nameMatch[1] : null);
+      // Always create a downloadable blob (pdf-to-text / AI reports were
+      // previously swallowed as chat text with no download), and also
+      // surface plain-text results inline for chat-style archetypes.
+      const blob = await res.blob();
+      setResultUrl(URL.createObjectURL(blob));
       if (contentType.includes("text/plain")) {
-        const textResult = await res.text();
-        setAiOutput(textResult);
-      } else {
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        setResultUrl(url);
+        setAiOutput(await blob.text());
+      } else if (contentType.includes("application/pdf") && ["summarize-pdf","translate-pdf","quiz-from-pdf","invoice-extractor"].includes(toolSlug)) {
+        setAiOutput("Your report is ready — use the Download button to save the PDF.");
       }
 
       trackEvent("processing_completed", { tool: toolSlug });
@@ -288,6 +300,7 @@ export default function WorkspaceCard({ toolSlug, toolName, lang }: WorkspaceCar
           onProcess={handleProcess}
           isProcessing={isProcessing}
           resultUrl={resultUrl}
+          resultName={resultName}
           onReset={handleReset}
           onAddFile={handleAddFiles}
         />
@@ -304,6 +317,7 @@ export default function WorkspaceCard({ toolSlug, toolName, lang }: WorkspaceCar
           onProcess={handleProcess}
           isProcessing={isProcessing}
           resultUrl={resultUrl}
+          resultName={resultName}
           onReset={handleReset}
         />
       )}
@@ -343,6 +357,8 @@ export default function WorkspaceCard({ toolSlug, toolName, lang }: WorkspaceCar
           pageCount={files[0]?.pageCount || 1}
           onProcess={handleProcess}
           isProcessing={isProcessing}
+          resultUrl={resultUrl}
+          resultName={resultName}
           onReset={handleReset}
           onAddFile={handleAddFiles}
         />
@@ -357,6 +373,8 @@ export default function WorkspaceCard({ toolSlug, toolName, lang }: WorkspaceCar
           onProcess={handleProcess}
           isProcessing={isProcessing}
           aiOutput={aiOutput}
+          resultUrl={resultUrl}
+          resultName={resultName}
           onReset={handleReset}
           onAddFile={handleAddFiles}
         />

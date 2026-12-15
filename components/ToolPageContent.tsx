@@ -428,19 +428,20 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
     }))
   };
 
-  const relatedTools = tools
-    .filter((t) => {
-      if (t.slug === tool.slug) return false;
-      // Same category is most relevant
-      if (t.category === tool.category) return true;
-      // Cross-category relevance rules
-      if (tool.category === "Convert from PDF" && t.category === "Convert to PDF") return true;
-      if (tool.category === "Convert to PDF" && t.category === "Convert from PDF") return true;
-      if (tool.category === "Organize" || t.category === "Organize") return true;
-      if (tool.category === "Security" && t.category === "Edit") return true;
-      return false;
-    })
-    .slice(0, 5);
+  // Category-first related tools, rotated by this tool's position so every
+  // page does not link to the same first five tools in config order.
+  const sameCategory = tools.filter((t) => t.slug !== tool.slug && t.category === tool.category);
+  const rotateBy = sameCategory.length
+    ? Math.abs(tool.slug.split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % sameCategory.length
+    : 0;
+  const rotatedSame = [...sameCategory.slice(rotateBy), ...sameCategory.slice(0, rotateBy)];
+  const crossCategory = tools.filter(
+    (t) => t.slug !== tool.slug && t.category !== tool.category &&
+      ((tool.category === "Convert from PDF" && t.category === "Convert to PDF") ||
+       (tool.category === "Convert to PDF" && t.category === "Convert from PDF") ||
+       (tool.category === "Security" && t.category === "Edit"))
+  );
+  const relatedTools = [...rotatedSame, ...crossCategory].slice(0, 5);
 
   return (
     <div className="w-full min-h-screen bg-[#FFF8F2]">
@@ -495,12 +496,12 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
         {/* BELOW THE FOLD: Clean 3-Step Visual Process Bar */}
         <div className="border-t border-[#EFE1D2]/80 pt-10 pb-8">
           <div className="text-center max-w-xl mx-auto mb-8">
-            <h2 className="text-xs font-bold text-[#E8792A] uppercase tracking-wider mb-1">
+            <p className="text-xs font-bold text-[#E8792A] uppercase tracking-wider mb-1">
               {lang === "hi" ? "सरल 3-चरण प्रक्रिया" : "How It Works"}
-            </h2>
-            <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-              {lang === "hi" ? `${tool.name} का उपयोग कैसे करें` : `Quick, Secure & Frictionless in 3 Steps`}
             </p>
+            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              {lang === "hi" ? `${tool.name} का उपयोग कैसे करें` : `Quick, Secure & Frictionless in 3 Steps`}
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-10">
@@ -554,7 +555,7 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
                 <Lock className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white">100% Local RAM</h4>
+                <h3 className="text-xs font-bold text-slate-900 dark:text-white">100% Local RAM</h3>
                 <p className="text-[11px] text-[#9C9488]">Zero Server Uploads</p>
               </div>
             </div>
@@ -564,7 +565,7 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
                 <Zap className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white">WebAssembly Speed</h4>
+                <h3 className="text-xs font-bold text-slate-900 dark:text-white">WebAssembly Speed</h3>
                 <p className="text-[11px] text-[#9C9488]">Instant Processing</p>
               </div>
             </div>
@@ -574,7 +575,7 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
                 <FileCheck className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white">ISO 32000 Standard</h4>
+                <h3 className="text-xs font-bold text-slate-900 dark:text-white">ISO 32000 Standard</h3>
                 <p className="text-[11px] text-[#9C9488]">Preserves Fonts & Layout</p>
               </div>
             </div>
@@ -584,7 +585,7 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
                 <Award className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white">Unlimited & Free</h4>
+                <h3 className="text-xs font-bold text-slate-900 dark:text-white">Unlimited & Free</h3>
                 <p className="text-[11px] text-[#9C9488]">No Watermarks or Caps</p>
               </div>
             </div>
@@ -615,10 +616,10 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
           <div className="lg:col-span-4 flex flex-col gap-6">
             {/* Interactive Modern FAQ Accordion */}
             <div className="bg-white dark:bg-surface-dark border border-[#EFE1D2] rounded-xl p-5 shadow-sm">
-              <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center justify-between">
+              <h2 className="font-heading font-bold text-sm text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center justify-between">
                 <span>{lang === "en" ? "Frequently Asked Questions" : "अक्सर पूछे जाने वाले प्रश्न"}</span>
                 <span className="text-[11px] text-[#E8792A] font-semibold">{faqs.length} FAQs</span>
-              </h3>
+              </h2>
               <div className="space-y-2.5">
                 {faqs.map((faq, idx) => (
                   <details
@@ -639,9 +640,9 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
 
             {/* Related Tools Quick-Launch Grid */}
             <div className="bg-white dark:bg-surface-dark border border-[#EFE1D2] rounded-xl p-5 shadow-sm">
-              <h3 className="font-heading font-bold text-xs text-[#E8792A] uppercase tracking-wider mb-3">
+              <h2 className="font-heading font-bold text-xs text-[#E8792A] uppercase tracking-wider mb-3">
                 {lang === "en" ? "Complementary Utilities" : "संबंधित उपयोगी टूल्स"}
-              </h3>
+              </h2>
               <div className="flex flex-col gap-2">
                 {relatedTools.map((rel) => (
                   <a
@@ -650,9 +651,9 @@ export function ToolPageContent({ params, lang }: { params: { tool: string }; la
                     className="group p-2.5 border border-[#EFE1D2] rounded-lg bg-white dark:bg-surface-dark hover:border-[#E8792A] hover:bg-[#FBF1E9]/30 transition-all flex items-center justify-between"
                   >
                     <div className="min-w-0 pr-2">
-                      <h4 className="font-bold text-xs text-slate-800 dark:text-white group-hover:text-[#E8792A] transition-colors truncate">
+                      <h3 className="font-bold text-xs text-slate-800 dark:text-white group-hover:text-[#E8792A] transition-colors truncate">
                         {rel.name}
-                      </h4>
+                      </h3>
                       <p className="text-[10.5px] text-[#9C9488] truncate">{rel.desc}</p>
                     </div>
                     <ArrowRight className="w-3.5 h-3.5 text-[#9C9488] group-hover:text-[#E8792A] group-hover:translate-x-0.5 transition-all shrink-0" />

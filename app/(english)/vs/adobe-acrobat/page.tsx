@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   description: "An honest comparison of WeLovePDF and Adobe Acrobat. Learn how to edit, sign, and compress your PDFs without downloading heavy desktop software.",
   alternates: {
     canonical: "https://www.welovepdf.best/vs/adobe-acrobat",
+    languages: {
+      en: "https://www.welovepdf.best/vs/adobe-acrobat",
+      "x-default": "https://www.welovepdf.best/vs/adobe-acrobat",
+    },
   },
   openGraph: {
     title: "WeLovePDF vs Adobe Acrobat — The Best Free Alternative | WeLovePDF",
