@@ -118,7 +118,7 @@ async function runAllToolsTest() {
         method: "POST",
         body: formData,
         headers: {
-          "x-test-bypass": "welovepdf-test",
+          // rate-limit bypass header removed for security; run with NODE_ENV=test
         },
       });
 
