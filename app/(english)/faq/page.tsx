@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     q: "Who develops and maintains WeLovePDF?",
-    a: "WeLovePDF was created and is actively maintained by Nilesh Verma, an independent full-stack developer based in Bettiah, Bihar, India, dedicated to building private browser-first utilities."
+    a: "Nilesh Verma is a Bettiah, Bihar-based independent builder and founder of Opening Act, WeLovePDF, SarkariPixels, VeloClip and Zenlora."
   }
 ];
 

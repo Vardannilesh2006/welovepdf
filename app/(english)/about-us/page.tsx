@@ -26,19 +26,41 @@ export const metadata: Metadata = {
 const founderSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": "https://getopeningact.com/about/#person",
   "name": "Nilesh Verma",
-  "jobTitle": "Founder & Lead Developer of WeLovePDF",
-  "url": "https://www.welovepdf.best/about-us",
-  "sameAs": [
-    "https://github.com/Vardannilesh2006",
-    "https://www.instagram.com/welovepdf.best/"
-  ],
+  "alternateName": "Nilesh Kumar Verma",
+  "description": "Nilesh Verma is a Bettiah, Bihar-based independent builder and founder of Opening Act, WeLovePDF, SarkariPixels, VeloClip and Zenlora.",
+  "url": "https://getopeningact.com/about/",
   "homeLocation": {
     "@type": "Place",
-    "name": "Bettiah, West Champaran, Bihar, India"
+    "name": "Bettiah, Bihar, India",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bettiah",
+      "addressRegion": "Bihar",
+      "addressCountry": "IN"
+    }
   },
-  "description": "Nilesh Verma is a full-stack software developer specialized in browser-first, privacy-focused client-side application architecture.",
-  "knowsAbout": ["Software Development", "PDF Processing", "WebAssembly", "JavaScript", "Information Security", "Next.js"]
+  "jobTitle": "Founder",
+  "knowsAbout": ["YouTube thumbnail and title packaging", "Faceless YouTube Shorts production", "Web tools and document utilities", "Technical SEO", "E-commerce operations"],
+  "founder": [
+    { "@type": "Organization", "name": "Opening Act", "url": "https://getopeningact.com/" },
+    { "@type": "Organization", "name": "WeLovePDF", "url": "https://www.welovepdf.best/" },
+    { "@type": "Organization", "name": "SarkariPixels", "url": "https://sarkaripixels.online/" },
+    { "@type": "Organization", "name": "VeloClip", "url": "https://veloclip-media.vercel.app/" },
+    { "@type": "Organization", "name": "Zenlora", "url": "https://zenlora.store/" }
+  ],
+  "worksFor": { "@type": "Organization", "name": "Opening Act", "url": "https://getopeningact.com/" },
+  "sameAs": [
+    "https://www.instagram.com/nileshverma_817/",
+    "https://github.com/Vardannilesh2006",
+    "https://www.quora.com/profile/Nilesh-Verma-407",
+    "https://www.welovepdf.best/about-us",
+    "https://www.sortlist.com/agency/opening-act",
+    "https://www.goodfirms.co/company/opening-act",
+    "https://x.com/getopeningact",
+    "https://www.pinterest.com/getopeningact/"
+  ]
 };
 
 export default function AboutUsPage() {
@@ -107,10 +129,10 @@ export default function AboutUsPage() {
           NV
         </div>
         <div>
-          <h3 className="text-xl font-heading font-bold text-slate-900 dark:text-white leading-none mb-2">Nilesh Verma</h3>
-          <p className="text-[12px] font-heading font-semibold text-[#D97706] uppercase tracking-wider mb-3">Founder &amp; Lead Developer · Bettiah, Bihar, India</p>
+          <h3 className="text-xl font-heading font-bold text-slate-900 dark:text-white leading-none mb-2"><a href="https://getopeningact.com/about/" rel="author" className="hover:underline">Nilesh Verma</a></h3>
+          <p className="text-[12px] font-heading font-semibold text-[#D97706] uppercase tracking-wider mb-3">Founder · Bettiah, Bihar, India</p>
           <p className="text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            Nilesh Verma is an independent full-stack software engineer based in Bettiah, West Champaran, Bihar. Passionate about decentralized web technologies, client-side cryptography, and privacy-respecting software, he built WeLovePDF to offer students, legal practitioners, healthcare professionals, and businesses a completely private, zero-upload document editing suite.
+            Nilesh Verma is an independent builder based in Bettiah, Bihar, India. He founded and runs Opening Act, an async thumbnail-and-title packaging studio for YouTube creators and podcasters, along with the web tools WeLovePDF, SarkariPixels and VeloClip and the online store Zenlora. He also runs a network of faceless YouTube Shorts channels, and works entirely online, in writing.
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <a href="https://github.com/Vardannilesh2006" target="_blank" rel="noopener noreferrer" className="text-[13px] font-heading font-bold text-[#D97706] hover:underline">
