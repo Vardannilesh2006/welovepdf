@@ -820,7 +820,53 @@ export const toolGuides: Record<string, string> = {
     <h3>Unicode Support & Pagination Performance Details:</h3>
     <p>Our text engine is fully compatible with the UTF-8 character encoding standard. This allows you to convert documents containing Hindi characters, Cyrillic text, and special math equations without experiencing character rendering issues. The tool splits long text files into pages automatically by calculating line-height bounds and page height limits. Since this pagination runs locally using optimized client-side arrays, converting a large 1,000-page plain text log file takes less than three seconds. The pagination logic operates inside the browser sandbox, ensuring zero server lag.</p>
     <p>The utility accepts plain <code>.txt</code> files; rich text formats (.docx or .rtf) must be saved as plain text before you paste them into the converter. You can configure custom page orientation, font sizes from 8pt to 24pt, and margins from 0.25 to 1.5 inches. Our parser handles consecutive empty lines and blank spaces properly to preserve text paragraphs and code indentations exactly. Need to combine multiple text-converted PDFs into a single document? Try our <a href="/merge-pdf">Merge PDF</a> tool.</p>
-  `,};
+  `,
+  "pdf-to-jpg": `<h2>PDF to JPG: when an image works better than a PDF</h2>
+<p>Convert a PDF page to JPG when the receiving app only accepts images — for example a form that asks for a photo of a certificate, a chat app that previews images inline, or a slide where one page must sit inside a presentation. JPG suits photographs and scanned pages because it keeps files small; for sharp black text or line diagrams, PNG usually stays cleaner, so compare both if edges look fuzzy.</p>
+<h3>Before you convert</h3>
+<ul><li>Check which page you need — converting only the required page keeps the download small and avoids sharing extra pages by mistake.</li><li>Zoom into the result once: roll numbers, dates and signatures must stay readable at 100% view.</li><li>If the JPG is still too large for an upload limit, reduce its dimensions first, then compress — shrinking pixels helps more than quality alone.</li></ul>
+<p>Related: <a href="/pdf-to-png">PDF to PNG</a> for crisp text, <a href="/extract-pages">Extract Pages</a> to isolate one page as a PDF, and <a href="/jpg-to-pdf">JPG to PDF</a> to turn images back into a document.</p>`,
+  "jpg-to-pdf": `<h2>JPG to PDF: combine photos into one document</h2>
+<p>Portals and offices often accept a single PDF but not five loose photos. JPG to PDF puts your images in order inside one file — useful for marksheet photos, ID copies, receipts, or handwritten assignment pages photographed on a phone.</p>
+<h3>Getting a clean result</h3>
+<ul><li>Add images in reading order and check page 1 is really page 1 before downloading.</li><li>Rotate sideways phone photos first; a rotated page inside a PDF is a common reason applications get sent back.</li><li>Crop out table edges and shadows where you can — the PDF will faithfully keep whatever the photo shows.</li><li>If the final PDF crosses an upload limit, compress the images or use <a href="/compress-pdf">Compress PDF</a> afterwards.</li></ul>
+<p>Related: <a href="/image-to-pdf">Image to PDF</a> for mixed JPG/PNG batches and <a href="/merge-pdf">Merge PDF</a> when some pages are already PDFs.</p>`,
+  "compress-pdf-to-50kb": `<h2>Compress PDF to 50KB: the strictest common limit</h2>
+<p>A 50KB ceiling usually applies to a single small document — a signature scan, a thumb impression, a one-page certificate — not a long report. At this size every page counts: a multi-page colour scan may not reach 50KB and stay readable, so first remove pages the portal does not ask for.</p>
+<h3>If the file will not go under 50KB</h3>
+<ul><li>Scan in grayscale instead of colour; colour data is the biggest weight in most scans.</li><li>Lower scan resolution to around 150 DPI for a single page — enough for screen checking, far smaller than 300 DPI.</li><li>Crop blank margins before compressing; empty white space still costs bytes.</li><li>Re-check the smallest text after compression. If a date or roll number is unreadable, rescan closer rather than compressing harder.</li></ul>
+<p>Need a little more room? <a href="/compress-pdf-to-100kb">Compress to 100KB</a> keeps noticeably sharper text. For photo and signature dimensions, pair this with your exam's exact size rules.</p>`,
+  "compress-pdf-to-500kb": `<h2>Compress PDF to 500KB: marksheets and admission documents</h2>
+<p>College admissions, scholarship portals and job applications commonly cap a marksheet or degree PDF at 500KB. That budget is generous for a few scanned pages, so the goal is not maximum shrinkage — it is staying under the limit while keeping seals, signatures and small print legible.</p>
+<h3>A sensible order of steps</h3>
+<ul><li>Merge only the pages asked for; extra blank backs of certificates waste the budget.</li><li>Prefer grayscale scans for text documents and keep colour only where a photo or seal must show.</li><li>After compressing, open the file and read the smallest line — percentage figures and issue dates are what verifiers check.</li><li>Keep your original scan untouched; if a portal later allows a larger file, you will want the sharper copy.</li></ul>
+<p>Related: <a href="/merge-pdf">Merge PDF</a> to assemble pages first, <a href="/compress-pdf-to-200kb">Compress to 200KB</a> for stricter exam portals.</p>`,
+  "compress-pdf-for-ssc-upsc": `<h2>Govt exam PDF compressor: match the limit to the portal</h2>
+<p>Indian exam portals do not share one file-size rule. SSC, UPSC, IBPS, NTA and state PSC forms each set different limits for photo, signature and documents, and the limit can change between notification cycles. The safe habit is to read the current notification's upload table first, then compress to that exact ceiling — not to a remembered number from last year.</p>
+<h3>Common rejection reasons</h3>
+<ul><li>File is under the limit but the wrong format — many portals accept JPG for photo/signature and PDF only for documents.</li><li>Dimensions are wrong even though KB size is right; check pixel size as well as file size.</li><li>Signature scanned on lined or grey paper, making it look unclear at small size.</li><li>Name/date strip missing where the notification asks for it on the photo.</li></ul>
+<p>Use the exact-size tools once you know your limit: <a href="/compress-pdf-to-50kb">50KB</a>, <a href="/compress-pdf-to-100kb">100KB</a> or <a href="/compress-pdf-to-200kb">200KB</a>.</p>`,
+  "page-numbers": `<h2>Add page numbers: make long PDFs easy to reference</h2>
+<p>Page numbers matter when someone must refer to a specific page — a project report, a legal bundle, scanned notes shared with a class, or an application with annexures. Numbering also reveals instantly if a page goes missing in printing.</p>
+<h3>Choices that affect readability</h3>
+<ul><li>Place numbers where the original document has margin; bottom-centre is safest when footers already carry text.</li><li>Start numbering after the cover page if the cover should stay clean.</li><li>Keep the number style consistent with any contents page you already wrote — mismatch confuses readers.</li><li>Check the last page: the final number should match the actual page count.</li></ul>
+<p>Related: <a href="/header-footer">Header &amp; Footer</a> for titles on every page and <a href="/reorder-pages">Reorder Pages</a> if pages are out of sequence.</p>`,
+  "pdf-to-excel": `<h2>PDF to Excel: get tables back into rows and columns</h2>
+<p>Bank statements, result sheets, fee tables and inventory lists often arrive as PDFs when you actually need to sort, total or filter them. Converting to a spreadsheet-readable file lets you work with the numbers instead of retyping them.</p>
+<h3>What to verify after conversion</h3>
+<ul><li>Totals: add one column yourself and compare with the printed total — a shifted decimal is easy to miss.</li><li>Dates and account numbers can be reinterpreted by spreadsheet apps; check leading zeros survived.</li><li>Merged heading cells may split into blank cells; tidy headings before using filters.</li><li>Scanned PDFs have no text layer — run <a href="/ocr-pdf">OCR PDF</a> first, then convert.</li></ul>
+<p>Related: <a href="/pdf-to-csv">PDF to CSV</a> for plain data files and <a href="/excel-to-pdf">Excel to PDF</a> for the return journey.</p>`,
+  "rotate-pdf": `<h2>Rotate PDF: fix sideways scans permanently</h2>
+<p>Phone scans and photocopier PDFs often land sideways or upside down. Rotating the page inside the PDF fixes it for every viewer, unlike rotating your screen, which helps only you.</p>
+<h3>Tips</h3>
+<ul><li>Rotate only the pages that are wrong if the document mixes portrait and landscape pages.</li><li>After rotating, check headers and page numbers sit at the top — that confirms the direction.</li><li>If a portal still shows the old orientation, download a fresh copy; some viewers cache the earlier file.</li></ul>
+<p>Related: <a href="/deskew-scan">Deskew Scan</a> for slightly tilted pages and <a href="/reorder-pages">Reorder Pages</a> for sequence problems.</p>`,
+  "delete-pages": `<h2>Delete pages: remove blanks and extras before sending</h2>
+<p>Scanners add blank backs, forms include instruction pages, and reports carry draft pages. Deleting those pages makes the file smaller, easier to read, and safer to share — you do not send pages the receiver never asked for.</p>
+<h3>Before you delete</h3>
+<ul><li>Note the page numbers to remove while viewing the document; guessing from memory deletes the wrong page.</li><li>Keep an untouched original until the receiver confirms acceptance.</li><li>If you only need a few pages, <a href="/extract-pages">Extract Pages</a> is faster than deleting the rest.</li><li>After deletion, check the new page count and that no half-sentence remains at the joins.</li></ul>
+<p>Related: <a href="/split-pdf">Split PDF</a> to break a file into parts and <a href="/compress-pdf">Compress PDF</a> if size is the real problem.</p>`
+};
 
 export const toolFaqs: Record<string, { q: string; a: string }[]> = {
   "merge-pdf": [
@@ -899,7 +945,86 @@ export const toolFaqs: Record<string, { q: string; a: string }[]> = {
     { q: "Does this tool support Hindi and other non-Latin scripts?", a: "Yes, our engine is fully Unicode-compatible and compiles Hindi scripts and Cyrillic text without generating broken character boxes." },
     { q: "How long does converting a 1000+ page text file take?", a: "Because the script pagination runs locally using optimized client-side arrays, converting a 1000+ page file takes under 3 seconds." },
     { q: "Can I upload Word (.docx) files to convert them here?", a: "This tool only accepts plain text format (.txt). To convert Word files, copy the text and paste it into the editor workspace, or save your Word document as text first." }
-  ],};
+  ],
+  "compress-pdf": [
+    { q: "Why is my compressed PDF still large?", a: "Scanned colour images dominate file size. Grayscale scans, fewer pages, or a lower scan resolution shrink far more than compression settings alone." },
+    { q: "Will text stay readable after compression?", a: "Text-based PDFs usually stay sharp. Scanned pages soften first, so check the smallest line at 100% zoom before submitting anywhere." },
+    { q: "Which exact-size tool should I use for exam forms?", a: "Read the current notification limit, then use the matching 50KB, 100KB or 200KB compressor so the file lands under that ceiling." }
+  ],
+  "pdf-to-word": [
+    { q: "Can I edit the converted Word file?", a: "Yes, the output is meant for editing. Check headings, tables and page breaks once, as complex layouts may need small fixes." },
+    { q: "Why is my scanned PDF not converting to text?", a: "Scans are pictures of text. Run OCR first so the words become real text, then convert." },
+    { q: "Will Hindi text survive conversion?", a: "Unicode Hindi usually converts cleanly; legacy-font Hindi may need checking character by character." }
+  ],
+  "word-to-pdf": [
+    { q: "Why convert Word to PDF before sending?", a: "PDF keeps layout, fonts and page breaks identical on every device, so the receiver sees exactly what you saw." },
+    { q: "Will my fonts change in the PDF?", a: "Standard fonts embed reliably. Rare decorative fonts are the most likely to substitute, so check the first page after converting." }
+  ],
+  "pdf-to-jpg": [
+    { q: "JPG or PNG \u2014 which should I choose?", a: "JPG for photos and scans where small size matters; PNG for sharp text, diagrams and screenshots." },
+    { q: "How do I make the JPG smaller for an upload limit?", a: "Reduce dimensions first, then quality. A smaller image at good quality beats a huge image at poor quality." }
+  ],
+  "jpg-to-pdf": [
+    { q: "Can I combine many photos into one PDF?", a: "Yes \u2014 add them in reading order and they become consecutive pages in a single file." },
+    { q: "Why is my photo sideways in the PDF?", a: "Phone photos carry orientation data some tools ignore. Rotate the image first, then convert, and check page one." }
+  ],
+  "compress-pdf-to-50kb": [
+    { q: "What documents usually need 50KB?", a: "Single-page items such as signature scans, thumb impressions and small certificates on government portals." },
+    { q: "My file will not reach 50KB. What helps most?", a: "Grayscale scanning, cropping blank margins, removing extra pages and scanning near 150 DPI." }
+  ],
+  "compress-pdf-to-100kb": [
+    { q: "Which forms commonly ask for 100KB?", a: "Several UPSC, state PSC and bank document uploads use limits around 100KB \u2014 always confirm in the current notification." },
+    { q: "Is 100KB enough for a readable marksheet?", a: "For one or two grayscale pages, usually yes. Colour multi-page scans may need the 200KB or 500KB tool instead." }
+  ],
+  "compress-pdf-to-200kb": [
+    { q: "Which portals use a 200KB limit?", a: "SSC, railway and NTA document uploads have commonly used limits near 200KB, but each notification sets its own rule." },
+    { q: "How do I keep a 200KB PDF readable?", a: "Start from a clean grayscale scan, crop margins, and verify seals and small print after compressing." }
+  ],
+  "compress-pdf-to-500kb": [
+    { q: "What is 500KB typically used for?", a: "Marksheets, degree certificates and admission documents on college and scholarship portals." },
+    { q: "Should I compress below 500KB if I can?", a: "Only if another portal demands it. Staying near the limit preserves readability of seals and signatures." }
+  ],
+  "compress-pdf-for-ssc-upsc": [
+    { q: "Do SSC and UPSC use the same file-size limit?", a: "No. Photo, signature and document limits differ by exam and cycle \u2014 read the current notification table before compressing." },
+    { q: "My size is correct but upload still fails. Why?", a: "Check format and pixel dimensions too; portals reject wrong dimensions even when KB size is right." }
+  ],
+  "ocr-pdf": [
+    { q: "What does OCR actually do?", a: "It reads the picture of text in a scan and adds a real text layer, so the PDF becomes searchable and copyable." },
+    { q: "Why is OCR text inaccurate on my scan?", a: "Tilted, faint or low-resolution scans confuse recognition. A straight 300 DPI scan gives far better results." }
+  ],
+  "protect-pdf": [
+    { q: "What password should I choose?", a: "A long phrase you can share safely with the intended reader through a separate channel \u2014 not the same email as the file." },
+    { q: "Can a protected PDF be opened on a phone?", a: "Yes, standard PDF readers on Android and iOS prompt for the password." }
+  ],
+  "unlock-pdf": [
+    { q: "Can I unlock any PDF?", a: "Only PDFs you own or are authorised to open, and you need the correct password for strongly encrypted files." },
+    { q: "Why unlock a PDF at all?", a: "To merge, print or archive your own documents \u2014 for example bank statements \u2014 without entering a password every time." }
+  ],
+  "sign-pdf": [
+    { q: "Is a typed signature legally valid?", a: "Acceptance depends on the institution and purpose. For official filings, check whether a digital signature certificate is required instead." },
+    { q: "Where should I place my signature?", a: "On the signature line above your printed name and date, without covering any text." }
+  ],
+  "watermark-pdf": [
+    { q: "What watermark text works best?", a: "Short status words like DRAFT, COPY or CONFIDENTIAL, light enough that the document stays readable." },
+    { q: "Can a watermark be removed?", a: "A visible watermark discourages casual reuse but is not security. Use password protection for confidential files." }
+  ],
+  "page-numbers": [
+    { q: "Should the cover page get a number?", a: "Usually not. Start numbering from the second page so the cover stays clean." },
+    { q: "Where is the safest position?", a: "Bottom centre, unless the document already has footer text there." }
+  ],
+  "pdf-to-excel": [
+    { q: "Why do numbers look wrong after conversion?", a: "Spreadsheet apps reinterpret dates and leading zeros. Verify totals and account numbers against the original PDF." },
+    { q: "My PDF is a scan. Can I still convert tables?", a: "Run OCR first to create a text layer, then convert \u2014 and double-check every total." }
+  ],
+  "rotate-pdf": [
+    { q: "Does rotating change the file permanently?", a: "Yes, the saved PDF opens in the corrected orientation for everyone." },
+    { q: "Only one page is sideways. Must I rotate all?", a: "No, rotate just the affected pages so landscape tables stay as they are." }
+  ],
+  "delete-pages": [
+    { q: "How do I avoid deleting the wrong page?", a: "List page numbers while viewing the document, and keep the original until the receiver accepts the edited file." },
+    { q: "Delete or extract \u2014 which is faster?", a: "If you need only a few pages, extract them. If most pages stay, delete the extras." }
+  ]
+};
 
 export const subpages: string[] = [
   "features",
